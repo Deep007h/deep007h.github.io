@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181D14"/>
+      <stop offset="100%" stop-color="#090B08"/>
+    </linearGradient>
+    <linearGradient id="limeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9FF43"/>
+      <stop offset="100%" stop-color="#B8F23A"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="100" height="100" rx="26" fill="url(#bgGrad)" stroke="#B8F23A" stroke-width="3.5" filter="url(#neonGlow)"/>
+  <path d="M34 26 H48 C62 26 71 35 71 50 C71 65 62 74 48 74 H34 Z" fill="none" stroke="url(#limeGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="34" y1="26" x2="34" y2="74" stroke="url(#limeGrad)" stroke-width="8" stroke-linecap="round"/>
+</svg>

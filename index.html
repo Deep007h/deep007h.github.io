@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEEN — Stream Anime Your Way | Android &amp; Linux Desktop Cinema Streaming</title>
+  <meta name="description" content="DEEN is a high-performance cross-platform anime streaming application for Android and Linux Desktop. Featuring cinema-grade gesture controls, native libmpv hardware decoding, 144Hz frame pacing, and 1080p adaptive HLS streaming. 100% free with zero paywalls.">
+  <meta name="keywords" content="DEEN, anime streaming app, anime apk, anime linux desktop, libmpv anime, gesture video player, obsidian ui, anime android app, 1080p anime">
+  <meta name="theme-color" content="#000000">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DEEN — Stream Anime Your Way | Android &amp; Linux Desktop">
+  <meta property="og:description" content="100% Free. Zero paywalls. Cross-platform Android &amp; native Linux Desktop with libmpv hardware decoding, 144Hz frame pacing, and pure cinema streaming.">
+  <meta property="og:image" content="assets/deen-home.png">
+  <meta property="og:url" content="https://github.com/Deep007h/DEEN">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Critical Overlay CSS & Mobile Safety (Prevents FOUC & Server Cache Mismatches) -->
+  <style id="critical-overlay-css">
+    html {
+      overflow-x: hidden !important;
+      margin: 0;
+      padding: 0;
+      background-color: #06070A;
+    }
+    body {
+      overflow-x: clip !important;
+      margin: 0;
+      padding: 0;
+      background-color: #06070A;
+    }
+    .download-modal, .lightbox-modal {
+      display: none !important;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 10000 !important;
+      background: rgba(0, 0, 0, 0.88) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      padding: 1.5rem !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+    }
+    .download-modal.active, .lightbox-modal.active {
+      display: flex !important;
+    }
+    .back-to-top {
+      display: none !important;
+      position: fixed !important;
+      bottom: 25px !important;
+      left: 25px !important;
+      z-index: 99 !important;
+    }
+    .back-to-top.show {
+      display: flex !important;
+    }
+    .download-modal-card {
+      background: linear-gradient(180deg, #161A24 0%, #0D0F15 100%) !important;
+      border: 1px solid rgba(184, 242, 58, 0.35) !important;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 50px rgba(184, 242, 58, 0.2) !important;
+      border-radius: 28px !important;
+      padding: 2.2rem 1.8rem !important;
+      width: 100% !important;
+      max-width: 620px !important;
+      position: relative !important;
+      text-align: center !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 1.1rem !important;
+      box-sizing: border-box !important;
+      color: #FFFFFF !important;
+      margin: auto !important;
+    }
+    .modal-close-btn {
+      position: absolute !important;
+      top: 16px !important;
+      right: 18px !important;
+      background: rgba(255, 255, 255, 0.1) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      color: #FFFFFF !important;
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 50% !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 1.5rem !important;
+      line-height: 1 !important;
+      transition: all 0.2s !important;
+    }
+    .modal-close-btn:hover {
+      background: #B8F23A !important;
+      color: #000000 !important;
+    }
+    .arch-pills {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 0.5rem !important;
+    }
+    .arch-pill {
+      padding: 0.4rem 0.85rem !important;
+      border-radius: 9999px !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      color: #9CA3AF !important;
+      font-weight: 600 !important;
+      font-size: 0.8rem !important;
+      cursor: pointer !important;
+      transition: all 0.2s !important;
+    }
+    .arch-pill.active, .arch-pill:hover {
+      background: #B8F23A !important;
+      color: #000000 !important;
+      border-color: #B8F23A !important;
+    }
+    @media (max-width: 768px) {
+      .download-modal {
+        padding: 1.5rem 0.75rem !important;
+        align-items: flex-start !important;
+      }
+      .download-modal-card {
+        padding: 1.8rem 1.25rem !important;
+        max-height: 90vh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      .mouse-spotlight {
+        display: none !important;
+      }
+      .brand-tagline {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <!-- Stylesheet (Cache-Busted v7.0) -->
+  <link rel="stylesheet" href="css/style.css?v=7.0">
+</head>
+<body id="top">
+
+  <!-- Mouse Cursor Spotlight Follower (Desktop) -->
+  <div class="mouse-spotlight"></div>
+
+  <!-- Independent GPU Composite Layer for Ambient Gradient Mesh (Zero-Repaint Unbound Scrolling) -->
+  <div class="bg-mesh-layer"></div>
+
+  <!-- Ambient Canvas Particles (Starlight / Embers) -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Background Grid Mesh -->
+  <div class="bg-grid"></div>
+
+  <!-- =========================================================
+       STICKY NAVBAR
+       ========================================================= -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#top" class="nav-brand-minimal">
+        <span class="brand-play-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </span>
+        <span class="brand-wordmark">DEEN<span class="dot">.</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links">
+        <li><a href="#top" class="nav-link active">Home</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#showcase" class="nav-link">Screenshots</a></li>
+        <li><a href="#download" class="nav-link">Download</a></li>
+        <li><a href="#faq" class="nav-link">Docs</a></li>
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <a href="https://github.com/Deep007h/DEEN" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" title="View source on GitHub" aria-label="GitHub Repository">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <button class="btn-lime-solid magnetic-btn" onclick="openDownloadModal('android')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Download App</span>
+        </button>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button id="mobile-toggle" class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-nav-drawer">
+    <ul class="mobile-drawer-links">
+      <li><a href="#top" class="mobile-drawer-link">Home <span>→</span></a></li>
+      <li><a href="#features" class="mobile-drawer-link">Features <span>→</span></a></li>
+      <li><a href="#showcase" class="mobile-drawer-link">Screenshots <span>→</span></a></li>
+      <li><a href="#cinema-player" class="mobile-drawer-link">Cinema Player <span>→</span></a></li>
+      <li><a href="#linux-desktop" class="mobile-drawer-link">Linux Desktop <span>→</span></a></li>
+      <li><a href="#download" class="mobile-drawer-link">Download <span>→</span></a></li>
+      <li><a href="#faq" class="mobile-drawer-link">Docs &amp; FAQ <span>→</span></a></li>
+    </ul>
+
+    <div class="mobile-drawer-actions">
+      <button class="btn btn-primary" onclick="openDownloadModal('android')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span>Download (Android &amp; Linux)</span>
+      </button>
+      <a href="https://github.com/Deep007h/DEEN" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <span>Star on GitHub ⭐</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CINEMATIC HERO SECTION + 4S TOP ANIME PREVIEW PANELS
+       ========================================================= -->
+  <section class="cinema-hero">
+    <!-- Full-Bleed Dual-Layer Auto-Rotating Anime Backdrop -->
+    <div class="cinema-hero-stage" aria-hidden="true">
+      <div id="heroBgLayerA" class="hero-bg-layer is-active" style="background-image: url('assets/anime/jjk-banner.jpg');"></div>
+      <div id="heroBgLayerB" class="hero-bg-layer" style="background-image: url('assets/anime/solo-banner.jpg');"></div>
+      <div class="cinema-hero-scrim"></div>
+    </div>
+
+    <div class="container cinema-hero-container">
+      <!-- Top Hero Typography & Right Spotlight Card -->
+      <div class="cinema-hero-top">
+        <div class="cinema-hero-left">
+          <div class="cinema-eyebrow">
+            <span>THE OPEN ANIME</span>
+            <span class="cinema-eyebrow-bolt">⚡</span>
+            <span>STREAMING APP</span>
+          </div>
+
+          <h1 class="cinema-h1">
+            Stream Anime<br>
+            Without <span class="lime">Limits.</span>
+          </h1>
+
+          <p class="cinema-lead">
+            A free, open-source anime streaming app for Android &amp; Linux. Watch your favorite anime in high quality, with a clean, fast, and distraction-free experience.
+          </p>
+
+          <div class="cinema-cta-row">
+            <button id="hero-download-btn" class="btn-lime-solid magnetic-btn" onclick="openDownloadModal('android')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C2.92 11.03 1 14.37 1 18.2h22c0-3.83-1.92-7.17-5.4-8.72zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"></path>
+              </svg>
+              <span>Download for Android</span>
+            </button>
+
+            <button class="btn-obsidian-outline magnetic-btn" onclick="openDownloadModal('linux')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span>Download for Linux</span>
+            </button>
+          </div>
+
+          <div class="cinema-spec-row">
+            <div class="cinema-spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"></path></svg>
+              <span>100% Free</span>
+            </div>
+            <div class="cinema-spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <span>Open Source</span>
+            </div>
+            <div class="cinema-spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M7 9v6M11 9v6M7 12h4M15 9h1.5a2 2 0 0 1 0 6H15V9z"></path></svg>
+              <span>1080p &amp; Adaptive</span>
+            </div>
+            <div class="cinema-spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+              <span>Hardware Decoding</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Now: 6 Top Anime Preview Panels Rotating Every 4s -->
+      <div class="trending-shelf">
+        <div class="section-bar-header">
+          <h2 class="section-bar-title">Trending Now</h2>
+        </div>
+
+        <div id="trendingGrid" class="trending-grid">
+          <!-- Dynamically hydrated & rotated every 4s by initTopAnimeShowcase() -->
+        </div>
+      </div>
+
+      <!-- Why Choose DEEN?: 4-Card Feature Row -->
+      <div class="why-deen-section">
+        <div class="section-bar-header">
+          <h2 class="section-bar-title">Why Choose DEEN?</h2>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="14" height="12" rx="2"></rect><rect x="14" y="10" width="8" height="10" rx="2"></rect></svg>
+            </div>
+            <div class="why-text">
+              <h3>Cross-Platform</h3>
+              <p>Android &amp; Linux support.</p>
+            </div>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M7 9v6M11 9v6M7 12h4M15 9h1.5a2 2 0 0 1 0 6H15V9z"></path></svg>
+            </div>
+            <div class="why-text">
+              <h3>High Quality</h3>
+              <p>Up to 1080p &amp; adaptive HLS.</p>
+            </div>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+            </div>
+            <div class="why-text">
+              <h3>Hardware Decoding</h3>
+              <p>Smooth playback, low CPU usage.</p>
+            </div>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <div class="why-text">
+              <h3>Clean &amp; Fast</h3>
+              <p>Minimal, crisp, zero paywalls.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CORE VALUE PILLARS (WHY DEEN)
+       ========================================================= -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Why Anime Fans Love DEEN</span>
+        <h2 class="section-title">A Streaming Experience Built Different</h2>
+        <p class="section-desc">Engineered from the ground up for enthusiasts who value fluid performance, aesthetic perfection, and instant playback.</p>
+      </div>
+
+      <div class="bento-grid">
+
+        <!-- Bento Wide 1: Pure #000000 AMOLED & Squircle UI -->
+        <div class="bento-card bento-wide reveal reveal-delay-1">
+          <div class="pillar-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="pillar-title">Pure #000000 AMOLED &amp; Squircle Design</h3>
+          <p class="pillar-desc">Engineered with zero muddy greys: true-black OLED canvas, bundled Inter geometric typography, G2 squircle tiles, and a monochrome floating mini-player + 5-tab capsule pill.</p>
+          <div class="bento-pill-preview">
+            <div style="display:flex;align-items:center;gap:0.65rem;">
+              <img src="assets/deen-logo.png" alt="DEEN" style="width:26px;height:26px;border-radius:8px;object-fit:cover;">
+              <div>
+                <div style="font-size:0.82rem;font-weight:700;color:#fff;">Minimal Top Bar + Capsule Dock</div>
+                <div style="font-size:0.72rem;color:var(--text-muted);">Home • Search • Browse • Library • Profile</div>
+              </div>
+            </div>
+            <span class="badge badge-lime" style="font-size:0.68rem;">#000000 OLED</span>
+          </div>
+        </div>
+
+        <!-- Bento Wide 2: Interactive Anime Gacha "Roll!!" -->
+        <div class="bento-card bento-wide reveal reveal-delay-2">
+          <div class="pillar-icon-box" style="color:var(--accent-coral);border-color:rgba(242,139,148,0.25);background:rgba(242,139,148,0.1);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"></path>
+            </svg>
+          </div>
+          <h3 class="pillar-title">Interactive Gacha "Random Anime"</h3>
+          <p class="pillar-desc">Undecided on your next binge? Hit Roll!! in the coral ambient discovery deck to spin live recommendations with instant frosted playback.</p>
+          <div class="bento-gacha-widget">
+            <div class="bento-gacha-pick">
+              <div class="bento-gacha-thumb">
+                <img id="bentoGachaThumb" src="assets/anime/frieren-cover.jpg" alt="Gacha Pick">
+              </div>
+              <div style="min-width:0;">
+                <div id="bentoGachaTitle" style="font-size:0.9rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Frieren: Beyond Journey</div>
+                <div id="bentoGachaSub" style="font-size:0.75rem;color:var(--text-muted);">1080p HEVC • Dual Audio</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" onclick="rollGachaPreview(event)" style="flex-shrink:0;">🎲 Roll!!</button>
+          </div>
+        </div>
+
+        <!-- Bento Card 3: 100% Free & Open Source -->
+        <div class="bento-card reveal reveal-delay-1">
+          <div class="pillar-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3 class="pillar-title">100% Free &amp; Zero Paywalls</h3>
+          <p class="pillar-desc">No subscriptions, no locked 1080p tiers, and zero account walls. Every anime episode, multi-audio track, and update is open source and unlocked.</p>
+        </div>
+
+        <!-- Bento Card 4: Cinema Gesture Player -->
+        <div class="bento-card reveal reveal-delay-2">
+          <div class="pillar-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="4"></rect>
+              <polygon points="10 8 16 12 10 16 10 8"></polygon>
+            </svg>
+          </div>
+          <h3 class="pillar-title">Cinema Player &amp; 5-Lang Audio</h3>
+          <p class="pillar-desc">Edge brightness &amp; volume gestures, double-tap 10s skip, 2x long-press boost, +85s OP skip, plus live Japanese, English, Hindi, Tamil &amp; Telugu audio.</p>
+        </div>
+
+        <!-- Bento Card 5: 120Hz / 144Hz Physics -->
+        <div class="bento-card reveal reveal-delay-3">
+          <div class="pillar-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3 class="pillar-title">120Hz / 144Hz Unbound Engine</h3>
+          <p class="pillar-desc">Smooth clamped BouncingScrollPhysics across mobile feeds paired with frame-locked <code>vsync</code> telemetry and hardware-accelerated GPU layers on desktop.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APP SHOWCASE (MOBILE, TABLET & DESKTOP VIEWS)
+       ========================================================= -->
+  <section id="showcase" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Real App Walkthrough</span>
+        <h2 class="section-title">See DEEN in Action</h2>
+        <p class="section-desc">Switch between the views below to inspect the actual interface across discovery, playback, and show management.</p>
+      </div>
+
+      <div class="showcase-wrapper reveal reveal-delay-1">
+        
+        <!-- Tab Navigation Buttons -->
+        <div class="showcase-tabs-container">
+          <div class="showcase-tabs">
+            <div class="tabs-slider-pill"></div>
+            <button class="tab-btn active" onclick="switchTab('tab-home', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              <span>1. Home & Spotlight</span>
+            </button>
+            
+            <button class="tab-btn" onclick="switchTab('tab-player', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              <span>2. Cinema Player (Landscape)</span>
+            </button>
+
+            <button class="tab-btn" onclick="switchTab('tab-details', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              <span>3. Show Hub & Episodes</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Home & Discovery -->
+        <div id="tab-home" class="tab-content active">
+          <div class="showcase-info">
+            <span class="badge badge-lime">Pure AMOLED Home Redesign</span>
+            <h3>Full-Bleed Spotlight &amp; Gacha Discovery</h3>
+            <p style="color: var(--text-muted); font-size: 1.05rem;">
+              A minimal transparent header with the DEEN logo and profile menu floats directly over an edge-to-edge full-bleed Hero spotlight melting seamlessly into #000000 pure black.
+            </p>
+
+            <ul class="feature-list">
+              <li class="feature-list-item">
+                <div class="feature-check-icon">✓</div>
+                <div class="feature-text-group">
+                  <strong>Full-Bleed Hero &amp; Squircle Shelves</strong>
+                  <span>Immersive Continue/Trending hero banner paired with editorial big squircle shelves, finger-aware 3D press tilt, and seamless zoom-fade transitions.</span>
+                </div>
+              </li>
+
+              <li class="feature-list-item">
+                <div class="feature-check-icon">✓</div>
+                <div class="feature-text-group">
+                  <strong>Gacha 'Random Anime' Roll Showcase</strong>
+                  <span>Interactive staggered 3-card stack with radial ambient glow and instant 'Roll!!' shuffle to discover your next favorite series in one tap.</span>
+                </div>
+              </li>
+
+              <li class="feature-list-item">
+                <div class="feature-check-icon">✓</div>
+                <div class="feature-text-group">
+                  <strong>Monochrome Pill Nav &amp; Mini-Player Pill</strong>
+                  <span>Sleek icon-only floating pill navigation bar with spring indicator alongside a compact 62dp Resume Mini-Player pill hovering cleanly above it.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="showcase-device-col">
+            <div id="showcaseSceneHome" class="showcase-parallax-scene parallax-scene">
+              <!-- Floating Badge Top -->
+              <div class="floating-card showcase-floating-badge showcase-badge-top parallax-layer" data-depth-x="0.7" data-depth-y="0.7" data-z="70">
+                <div class="floating-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </div>
+                <div>
+                  <div class="floating-text-title">🔥 Trending Daily</div>
+                  <div class="floating-text-sub">Instant Top Charts</div>
+                </div>
+              </div>
+
+              <!-- Floating Badge Bottom -->
+              <div class="floating-card showcase-floating-badge showcase-badge-bottom parallax-layer" data-depth-x="-0.6" data-depth-y="-0.6" data-z="85">
+                <div class="floating-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </div>
+                <div>
+                  <div class="floating-text-title">⚡ Instant HLS Cache</div>
+                  <div class="floating-text-sub">Zero Buffering Delays</div>
+                </div>
+              </div>
+
+              <!-- Tilt Target -->
+              <div class="tilt-target">
+                <div class="frame-portrait interactive-mockup" title="Interactive DEEN AMOLED Home Screen">
+                  <div class="specular-glare"></div>
+                  <div class="amoled-phone-ui" data-phone-hero>
+                    <div class="phone-status-bar">
+                      <span>9:41</span>
+                      <span>AMOLED</span>
+                    </div>
+                    <div class="phone-minimal-topbar">
+                      <div class="phone-mini-logo"><img src="assets/deen-logo.png" alt="DEEN"></div>
+                      <div class="phone-mini-avatar"><img src="assets/deen-avatar.png" alt="Profile"></div>
+                    </div>
+                    <div class="phone-fullbleed-hero" onclick="selectHeroMockSlide((currentMockHeroIdx + 1) % 4, event)">
+                      <div class="phone-hero-bg" style="background-image: url('assets/deen-player-landscape.png');"></div>
+                      <div class="phone-hero-scrim"></div>
+                      <div class="phone-hero-overlay">
+                        <div class="phone-hero-eyebrow">Continue • Ep. 12</div>
+                        <div class="phone-hero-title">Solo Leveling: Arise</div>
+                        <div class="phone-hero-actions">
+                          <button type="button" class="phone-frosted-play" onclick="openLightbox('assets/deen-player-landscape.png'); event.stopPropagation();">▶ Play</button>
+                          <div class="phone-hero-dots">
+                            <span class="phone-hero-dot active" onclick="selectHeroMockSlide(0, event)"></span>
+                            <span class="phone-hero-dot" onclick="selectHeroMockSlide(1, event)"></span>
+                            <span class="phone-hero-dot" onclick="selectHeroMockSlide(2, event)"></span>
+                            <span class="phone-hero-dot" onclick="selectHeroMockSlide(3, event)"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="phone-shelf-section">
+                      <div class="phone-shelf-header">
+                        <span>Recently Watched</span>
+                        <span>&rsaquo;</span>
+                      </div>
+                      <div class="phone-shelf-row">
+                        <div>
+                          <div class="phone-squircle-tile" onclick="selectHeroMockSlide(1, event)">
+                            <img src="assets/anime/frieren-cover.jpg" alt="Frieren">
+                            <span class="phone-tile-play-glyph">▶</span>
+                          </div>
+                          <div class="phone-tile-caption">Frieren</div>
+                        </div>
+                        <div>
+                          <div class="phone-squircle-tile" onclick="selectHeroMockSlide(2, event)">
+                            <img src="assets/anime/demonslayer-cover.jpg" alt="Demon Slayer">
+                            <span class="phone-tile-play-glyph">▶</span>
+                          </div>
+                          <div class="phone-tile-caption">Demon Slayer</div>
+                        </div>
+                        <div>
+                          <div class="phone-squircle-tile" onclick="selectHeroMockSlide(3, event)">
+                            <img src="assets/anime/jjk-cover.jpg" alt="Jujutsu Kaisen">
+                            <span class="phone-tile-play-glyph">▶</span>
+                          </div>
+                          <div class="phone-tile-caption">Jujutsu Kaisen</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="phone-gacha-band">
+                      <div class="phone-gacha-left">
+                        <svg class="phone-coral-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"></path></svg>
+                        <span class="phone-gacha-eyebrow">Gacha here!</span>
+                        <div class="phone-gacha-title">Random<br>Anime</div>
+                        <button type="button" class="phone-roll-btn" onclick="rollGachaPreview(event)">🎲 Roll!!</button>
+                      </div>
+                      <div class="phone-gacha-stack">
+                        <div class="phone-gacha-card" data-phone-gacha-card>
+                          <img src="assets/anime/frieren-cover.jpg" alt="Gacha Pick">
+                          <span class="phone-gacha-card-label">Frieren</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="phone-bottom-dock">
+                      <div class="phone-mini-player" data-phone-mini>
+                        <div class="phone-mini-thumb"><img src="assets/deen-player-landscape.png" alt="Playing"></div>
+                        <div class="phone-mini-meta">
+                          <strong>Solo Leveling: Arise</strong>
+                          <span>Sub &amp; 5-Audio • 1080p</span>
+                        </div>
+                        <div class="phone-mini-ctrls">
+                          <span>▶</span>
+                          <span>⏭</span>
+                        </div>
+                      </div>
+                      <div class="phone-nav-pill">
+                        <div class="phone-nav-item active" onclick="selectPhoneNavTab(this, 'Home', event)">⌂</div>
+                        <div class="phone-nav-item" onclick="selectPhoneNavTab(this, 'Search', event)">⌕</div>
+                        <div class="phone-nav-item" onclick="selectPhoneNavTab(this, 'Browse', event)">◫</div>
+                        <div class="phone-nav-item" onclick="selectPhoneNavTab(this, 'Library', event)">▤</div>
+                        <div class="phone-nav-item" onclick="selectPhoneNavTab(this, 'Profile', event)">☺</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Cinema Player & Live Audio Drawer (Landscape) -->
+        <div id="tab-player" class="tab-content">
+          <div class="showcase-info">
+            <span class="badge badge-lime">Landscape Player &amp; Audio Drawer</span>
+            <h3>Live Quality &amp; 5-Language Audio Drawer</h3>
+            <p style="color: var(--text-muted); font-size: 1.05rem;">
+              Switch resolutions, Japanese / English / Hindi / Tamil / Telugu audio tracks, subtitle styles, playback speed, and crop modes mid-stream without leaving playback.
+            </p>
+
+            <ul class="feature-list">
+              <li class="feature-list-item">
+                <div class="feature-check-icon">✓</div>
+                <div class="feature-text-group">
+                  <strong>Instant Dub &amp; Sub Switcher ([♪ DUB] [CC])</strong>
+                  <span>Swap cleanly between Japanese Original and multi-language audio tracks directly inside the translucent side drawer.</span>
+                </div>
+              </li>
+
+              <li class="feature-list-item">
+                <div class="feature-check-icon">✓</div>
+                <div class="feature-text-group">
+                  <strong>Playback Speed, Aspect &amp; Source Switching</strong>
+                  <span>Fine-tune media volume, playback speed (0.5x–2.0x), Fit/Fill/Zoom aspect ratios, and adaptive bitrate resolution live.</span>
+                </div>
+              </li>
+
+              <li class="feature-list-item">
+                <div class="feature-check-icon">✓</div>
+                <div class="feature-text-group">
+                  <strong>Touch Gestures &amp; Screen Lock Mode</strong>
+                  <span>Left-edge brightness slider, right-edge volume control, double-tap 10s skip, 2x long-press turbo, and single-tap player lock.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="showcase-device-col">
+            <div class="cinema-ambient-glow"></div>
+            <div id="showcaseScenePlayer" class="showcase-parallax-scene parallax-scene is-landscape">
+              <!-- Floating Badge Top -->
+              <div class="floating-card showcase-floating-badge showcase-badge-top parallax-layer" data-depth-x="0.75" data-depth-y="0.75" data-z="75">
+                <div class="floating-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div>
+                  <div class="floating-text-title">[• HLS] • Live Audio Drawer</div>
+                  <div class="floating-text-sub">Japanese &amp; English Dub Instant Switch</div>
+                </div>
+              </div>
+
+              <!-- Floating Badge Bottom -->
+              <div class="floating-card showcase-floating-badge showcase-badge-bottom parallax-layer" data-depth-x="-0.65" data-depth-y="-0.65" data-z="90">
+                <div class="floating-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </div>
+                <div>
+                  <div class="floating-text-title">Speed, Aspect &amp; Subtitles</div>
+                  <div class="floating-text-sub">Real-time Hardware Playback Drawer</div>
+                </div>
+              </div>
+
+              <!-- Clean HD Landscape Screenshot -->
+              <div class="tilt-target">
+                <div class="frame-landscape interactive-mockup" onclick="openLightbox('assets/deen-player-v1.png')" title="Click to inspect full resolution Playback Settings Drawer">
+                  <div class="specular-glare"></div>
+                  <img src="assets/deen-player-v1.png" alt="DEEN Landscape Player with Playback Settings and Live Audio Track Drawer">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Show Hub & Episodes -->
+        <div id="tab-details" class="tab-content">
+          <div class="showcase-info">
+            <span class="badge badge-lime">Show & Episode Hub</span>
+            <h3>Every Detail, Season & Episode Organized</h3>
+            <p style="color: var(--text-muted); font-size: 1.05rem;">
+              Comprehensive anime show overview with Japanese localized titles, community ratings, release format, source providers, and quick episode navigation.
+            </p>
+
+            <ul class="feature-list">
+              <li class="feature-list-item">
+                <div class="feature-check-icon">✓</div>
+                <div class="feature-text-group">
+                  <strong>ScrollAwayCover &amp; Dynamic Poster Glow</strong>
+                  <span>Extracts ambient colors directly from each anime poster for a seamless gradient glow fading cleanly into #000000 as episodes scroll.</span>
+                </div>
+              </li>
+
+              <li class="feature-list-item">
+                <div class="feature-check-icon">✓</div>
+                <div class="feature-text-group">
+                  <strong>Episode Grid &amp; List Views</strong>
+                  <span>Switch between a quick numerical squircle grid or detailed episode cards with progress indicators and watched badges.</span>
+                </div>
+              </li>
+
+              <li class="feature-list-item">
+                <div class="feature-check-icon">✓</div>
+                <div class="feature-text-group">
+                  <strong>Multiple Streaming Sources</strong>
+                  <span>Select different indexers and video hosts (MegaVid, AniList, KissKH) to guarantee uninterrupted uptime.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="showcase-device-col">
+            <div id="showcaseSceneDetails" class="showcase-parallax-scene parallax-scene">
+              <!-- Floating Badge Top -->
+              <div class="floating-card showcase-floating-badge showcase-badge-top parallax-layer" data-depth-x="0.7" data-depth-y="0.7" data-z="70">
+                <div class="floating-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <div>
+                  <div class="floating-text-title">📑 Episode 11 Active</div>
+                  <div class="floating-text-sub">1-Tap "PLAY EP" Resume</div>
+                </div>
+              </div>
+
+              <!-- Floating Badge Bottom -->
+              <div class="floating-card showcase-floating-badge showcase-badge-bottom parallax-layer" data-depth-x="-0.6" data-depth-y="-0.6" data-z="85">
+                <div class="floating-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </div>
+                <div>
+                  <div class="floating-text-title">🌐 Multi-Source Indexers</div>
+                  <div class="floating-text-sub">Zero Dead Links</div>
+                </div>
+              </div>
+
+              <!-- Tilt Target -->
+              <div class="tilt-target">
+                <div class="frame-portrait interactive-mockup" onclick="openLightbox('assets/deen-details.png')" title="Click to view full screen">
+                  <div class="specular-glare"></div>
+                  <img src="assets/deen-details.png" alt="DEEN Show Details & Episodes Screen">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CINEMA PLAYER GESTURE BREAKDOWN
+       ========================================================= -->
+  <section id="cinema-player" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Pure Cinema Streaming</span>
+        <h2 class="section-title">Next-Gen Cinema Player Overlay</h2>
+        <p class="section-desc">Engineered with obsidian dark surfaces, vibrant electric lime highlights, and intuitive controls for total anime immersion.</p>
+      </div>
+
+      <!-- Interactive Cinema Player Stage with Aligned Hotspot Guide -->
+      <div class="cinema-interactive-showcase reveal">
+        <div class="cinema-hotspot-hint">
+          <span class="pulse-dot"></span>
+          <span>Tap any control pill below or pin on the player to inspect overlay elements • Click frame to zoom</span>
+        </div>
+        <div class="cinema-stage-wrapper">
+          <div id="cinemaStageScene" class="showcase-parallax-scene parallax-scene is-landscape">
+            <!-- 3D Tilt Target with Hotspots -->
+            <div class="tilt-target">
+              <div class="frame-landscape interactive-mockup hotspot-container" title="Click player frame to view full resolution">
+                <div class="specular-glare"></div>
+                <img src="assets/deen-player.png" alt="DEEN Next-Gen Cinema Player Overlay Controls" onclick="openLightbox('assets/deen-player.png')">
+                <!-- Hotspots dynamically hydrated & aligned accurately by initHotspots() -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Inspector Dock -->
+        <div class="cinema-control-dock" role="group" aria-label="Inspect Cinema Player Controls">
+          <button type="button" class="cinema-dock-btn" data-dock-id="1" onclick="activateCinemaHotspot(1, event)">⚡ Top HUD ([• HLS] 1080P)</button>
+          <button type="button" class="cinema-dock-btn" data-dock-id="2" onclick="activateCinemaHotspot(2, event)">🎮 3-Button Center (⟲ 10 || ⟳ 10)</button>
+          <button type="button" class="cinema-dock-btn" data-dock-id="3" onclick="activateCinemaHotspot(3, event)">⏱️ Lime Scrubber (00:34 / 23:40)</button>
+          <button type="button" class="cinema-dock-btn" data-dock-id="4" onclick="activateCinemaHotspot(4, event)">🎛️ Action Pills ([CC] ⚙ [ ])</button>
+          <button type="button" class="cinema-dock-btn" data-dock-id="5" onclick="activateCinemaHotspot(5, event)">⏩ Next Episode Pill</button>
+        </div>
+      </div>
+
+      <div class="player-features-grid">
+        
+        <div class="p-feature-card reveal reveal-delay-1">
+          <div class="p-feature-header">
+            <div class="p-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h4 class="p-feature-title">Minimalist Top Bar ([• HLS] [1080P])</h4>
+          </div>
+          <p class="p-feature-text">High-density telemetry pills showing live HLS adaptive bitrate health, 1080p stream tag, and show title without distracting overlays.</p>
+        </div>
+
+        <div class="p-feature-card reveal reveal-delay-2">
+          <div class="p-feature-header">
+            <div class="p-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            </div>
+            <h4 class="p-feature-title">Tactile 3-Button Center (⟲ 10, ▶/||, ⟳ 10)</h4>
+          </div>
+          <p class="p-feature-text">Oversized, ultra-responsive central control cluster for rapid 10s rewinds, master play/pause, and 10s fast-forwards with smooth visual ripples.</p>
+        </div>
+
+        <div class="p-feature-card reveal reveal-delay-3">
+          <div class="p-feature-header">
+            <div class="p-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+            </div>
+            <h4 class="p-feature-title">Electric Lime Scrubber (00:34 / 23:40)</h4>
+          </div>
+          <p class="p-feature-text">Vibrant neon lime timeline rail with frame-accurate precision, live runtime readout, timestamp memory, and dynamic buffer preloading.</p>
+        </div>
+
+        <div class="p-feature-card reveal reveal-delay-1">
+          <div class="p-feature-header">
+            <div class="p-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+            </div>
+            <h4 class="p-feature-title">Quick Action Pills ([ |&lt;&lt; ], [ &gt;&gt;| ], [ CC ], ⚙, [ ])</h4>
+          </div>
+          <p class="p-feature-text">Instant access to chapter skipping, English Dub &amp; Japanese subtitle switching [CC], hardware playback preferences ⚙, and true fullscreen mode.</p>
+        </div>
+
+        <div class="p-feature-card reveal reveal-delay-2">
+          <div class="p-feature-header">
+            <div class="p-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 19 22 12 13 5 13 19"></polygon><polygon points="2 19 11 12 2 5 2 19"></polygon></svg>
+            </div>
+            <h4 class="p-feature-title">Floating 'Next Episode ⏩' Pill</h4>
+          </div>
+          <p class="p-feature-text">Intelligent floating action pill automatically glides into view as the current episode nears the end for seamless continuous streaming.</p>
+        </div>
+
+        <div class="p-feature-card reveal reveal-delay-3">
+          <div class="p-feature-header">
+            <div class="p-feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h4 class="p-feature-title">Touch Gestures &amp; Desktop Hotkeys</h4>
+          </div>
+          <p class="p-feature-text">Left edge swipe for brightness, right edge for volume, 2x long-press turbo on mobile, plus complete <kbd>Space</kbd> / <kbd>J</kbd> / <kbd>L</kbd> / <kbd>F</kbd> desktop hotkeys.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LINUX DESKTOP EDITION SHOWCASE SECTION
+       ========================================================= -->
+  <section id="linux-desktop" class="linux-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Cross-Platform Innovation</span>
+        <h2 class="section-title">Linux Desktop Edition</h2>
+        <p class="section-desc">Experience cinema anime streaming natively on your PC. Built with native libmpv hardware decoding, butter-smooth 144Hz display frame pacing, and keyboard-first navigation.</p>
+      </div>
+
+      <div class="linux-grid reveal reveal-delay-1">
+        
+        <!-- Left: Linux Pillars & Distro Compatibility -->
+        <div class="linux-hero-card">
+          <div class="badge badge-lime">
+            <span class="pulse-dot"></span>
+            <span>Version 2.1.0 Desktop Available</span>
+          </div>
+          <h3 style="font-size: 1.8rem; margin: 1rem 0 0.5rem; color: #FFFFFF; font-weight: 800;">
+            Pure Native Performance.<br>
+            <span class="gradient-text">Zero GPU Overhead.</span>
+          </h3>
+          <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6;">
+            No web wrapper slowness or electron bloat. DEEN on Linux integrates directly with libmpv and native display servers (Wayland and X11) for instantaneous response, pristine color grading, and razor-sharp playback.
+          </p>
+
+          <div class="linux-feature-items">
+            <!-- Feature 1 -->
+            <div class="linux-feature-item">
+              <div class="linux-feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+              </div>
+              <div class="linux-feature-body">
+                <h4>Native libmpv Hardware Decoding</h4>
+                <p>Near-0% CPU load through dedicated GPU decoding via VA-API (Intel/AMD), NVDEC (NVIDIA), and VDPAU. Plays demanding 10-bit anime streams effortlessly without thermal throttling.</p>
+              </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="linux-feature-item">
+              <div class="linux-feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div class="linux-feature-body">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                  <h4 style="margin: 0;">144Hz+ Display Frame Pacing</h4>
+                  <span class="live-hz-badge" id="linuxLiveHzTag"><span class="pulse-dot-sm"></span> Active Display: --Hz Detected</span>
+                </div>
+                <p>Tear-free frame presentation optimized for 120Hz, 144Hz, and 240Hz OLED gaming monitors. Full variable refresh rate (VRR) and Freesync/G-Sync synchronization on both Wayland and X11.</p>
+              </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="linux-feature-item">
+              <div class="linux-feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </div>
+              <div class="linux-feature-body">
+                <h4>Responsive Widescreen Layout</h4>
+                <p>Dynamically scales from compact floating windows to 16:9, 16:10, and 21:9 ultrawide panoramic monitors. Includes multi-monitor audio routing and seamless Picture-in-Picture (PiP).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Distro Badges -->
+          <div class="distro-chips-bar">
+            <span class="distro-label">Tested &amp; Verified on:</span>
+            <span class="distro-pill accent">Ubuntu</span>
+            <span class="distro-pill accent">Fedora</span>
+            <span class="distro-pill accent">Arch Linux</span>
+            <span class="distro-pill">Debian</span>
+            <span class="distro-pill">SteamOS (Steam Deck)</span>
+            <span class="distro-pill">Pop!_OS</span>
+            <span class="distro-pill">Manjaro</span>
+            <span class="distro-pill">openSUSE</span>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Desktop Terminal & Keyboard Hotkeys Hub -->
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="terminal-dot close"></span>
+              <span class="terminal-dot min"></span>
+              <span class="terminal-dot max"></span>
+            </div>
+            <div class="terminal-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+              <span>deen@linux-desktop: ~/shortcuts</span>
+            </div>
+            <div style="font-size: 0.72rem; color: #B8F23A; font-family: 'JetBrains Mono', monospace; font-weight: 600;">libmpv 0.38+</div>
+          </div>
+
+          <div class="terminal-body">
+            <div style="margin-bottom: 1.1rem; display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 0.82rem; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.05em;">Keyboard Controls Cheatsheet</span>
+              <span style="font-size: 0.76rem; color: var(--accent-lime); background: rgba(184, 242, 58, 0.1); padding: 2px 8px; border-radius: 6px;">Hotkeys Active</span>
+            </div>
+
+            <table class="hotkeys-table">
+              <tbody>
+                <tr>
+                  <td class="hotkey-keys-cell"><kbd>Space</kbd></td>
+                  <td class="hotkey-action-cell">Play / Pause</td>
+                  <td class="hotkey-desc-cell">Toggle video playback instantaneously</td>
+                </tr>
+                <tr>
+                  <td class="hotkey-keys-cell"><kbd>J</kbd> / <kbd>L</kbd></td>
+                  <td class="hotkey-action-cell">Seek 10s Backward / Forward</td>
+                  <td class="hotkey-desc-cell">Frame-accurate skip with lime HUD indicator</td>
+                </tr>
+                <tr>
+                  <td class="hotkey-keys-cell"><kbd>F</kbd></td>
+                  <td class="hotkey-action-cell">Toggle Fullscreen</td>
+                  <td class="hotkey-desc-cell">True immersive borderless cinema mode</td>
+                </tr>
+                <tr>
+                  <td class="hotkey-keys-cell"><kbd>M</kbd></td>
+                  <td class="hotkey-action-cell">Mute / Unmute</td>
+                  <td class="hotkey-desc-cell">Instantly silence or restore audio track</td>
+                </tr>
+                <tr>
+                  <td class="hotkey-keys-cell"><kbd>↑</kbd> / <kbd>↓</kbd></td>
+                  <td class="hotkey-action-cell">Volume Up / Down</td>
+                  <td class="hotkey-desc-cell">Step audio level in 5% precise increments</td>
+                </tr>
+                <tr>
+                  <td class="hotkey-keys-cell"><kbd>N</kbd></td>
+                  <td class="hotkey-action-cell">Next Episode ⏩</td>
+                  <td class="hotkey-desc-cell">Auto-advance to next sequential episode</td>
+                </tr>
+                <tr>
+                  <td class="hotkey-keys-cell"><kbd>S</kbd></td>
+                  <td class="hotkey-action-cell">Skip Intro (+85s)</td>
+                  <td class="hotkey-desc-cell">Leap straight past the anime opening theme</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Terminal Quick Launch Box -->
+            <div style="margin-top: 1.5rem;">
+              <span style="font-size: 0.8rem; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.05em;">Universal AppImage Quick Launch:</span>
+              <div class="terminal-snippet-box">
+                <div class="terminal-snippet-text">
+                  <span class="terminal-snippet-prompt">$</span>chmod +x DEEN-2.1.0-x86_64.AppImage &amp;&amp; ./DEEN-2.1.0-x86_64.AppImage
+                </div>
+                <button class="btn-copy-code" onclick="copyCommand('chmod +x DEEN-2.1.0-x86_64.AppImage && ./DEEN-2.1.0-x86_64.AppImage', this)" title="Copy terminal command">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem;">
+              <button class="btn btn-primary btn-sm" style="flex: 1;" onclick="openDownloadModal('linux')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Get Linux Desktop Packages</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DOWNLOAD HUB / CROSS-PLATFORM PACKAGES
+       ========================================================= -->
+  <section id="download" class="section download-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Get the App</span>
+        <h2 class="section-title">Download DEEN for Android &amp; Linux</h2>
+        <p class="section-desc">Select your preferred platform below. 100% free and open source forever with zero paywalls.</p>
+      </div>
+
+      <!-- Platform Switcher Tabs -->
+      <div class="platform-tabs-nav reveal">
+        <button id="platform-tab-android-btn" class="platform-tab-btn active" onclick="switchPlatformDownloadTab('android')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          <span>Android APKs (v2.2)</span>
+        </button>
+        <button id="platform-tab-linux-btn" class="platform-tab-btn" onclick="switchPlatformDownloadTab('linux')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span>Linux Desktop Packages (v2.1.0)</span>
+        </button>
+      </div>
+
+      <!-- Android Pane -->
+      <div id="download-pane-android" class="download-grid">
+        
+        <!-- ARM64 (Recommended) -->
+        <div class="download-card highlighted reveal reveal-delay-1">
+          <span class="card-top-tag">⭐ Recommended</span>
+          <h3 class="arch-title">ARM64 (v8a)</h3>
+          <p class="arch-desc">For 99% of modern Android smartphones and tablets (Pixel, Samsung, Xiaomi, OnePlus, Motorola, etc.).</p>
+
+          <div class="arch-meta">
+            <div class="meta-row">
+              <span>File Name:</span>
+              <span id="meta-arm64-file">app-arm64-v8a-release.apk</span>
+            </div>
+            <div class="meta-row">
+              <span>Package Size:</span>
+              <span id="meta-arm64-size">39.3 MB</span>
+            </div>
+            <div class="meta-row">
+              <span>Compatibility:</span>
+              <span>Android 5.0+</span>
+            </div>
+          </div>
+
+          <div class="checksum-box">
+            <span class="checksum-hash" title="a36ebf94fec14222599bc2b7f29b6e256386bc228c476a49d3a50c31191df9f5">SHA-256: a36ebf94...</span>
+            <button class="copy-btn" onclick="copyChecksum('a36ebf94fec14222599bc2b7f29b6e256386bc228c476a49d3a50c31191df9f5', this)" title="Copy Checksum">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <button class="btn btn-primary" onclick="triggerDownload('arm64')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download ARM64 APK</span>
+          </button>
+        </div>
+
+        <!-- ARMv7 (Legacy) -->
+        <div class="download-card reveal reveal-delay-2">
+          <h3 class="arch-title">ARMv7 (32-bit)</h3>
+          <p class="arch-desc">Engineered for older Android phones, legacy tablets, and budget 32-bit processors.</p>
+
+          <div class="arch-meta">
+            <div class="meta-row">
+              <span>File Name:</span>
+              <span id="meta-armv7-file">app-armeabi-v7a-release.apk</span>
+            </div>
+            <div class="meta-row">
+              <span>Package Size:</span>
+              <span id="meta-armv7-size">36.4 MB</span>
+            </div>
+            <div class="meta-row">
+              <span>Compatibility:</span>
+              <span>Android 5.0+</span>
+            </div>
+          </div>
+
+          <div class="checksum-box">
+            <span class="checksum-hash" title="75fdebe4ce5c8cbd8c3b649e844799f1b1fec8194469ba48b9ca4e694821cb11">SHA-256: 75fdebe4...</span>
+            <button class="copy-btn" onclick="copyChecksum('75fdebe4ce5c8cbd8c3b649e844799f1b1fec8194469ba48b9ca4e694821cb11', this)" title="Copy Checksum">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <button class="btn btn-secondary" onclick="triggerDownload('armv7')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download ARMv7 APK</span>
+          </button>
+        </div>
+
+        <!-- x86_64 (PC / Emulators) -->
+        <div class="download-card reveal reveal-delay-3">
+          <h3 class="arch-title">x86_64</h3>
+          <p class="arch-desc">Optimized for Android PC Emulators (BlueStacks, LDPlayer, Nox), Chromebooks, and Intel PCs.</p>
+
+          <div class="arch-meta">
+            <div class="meta-row">
+              <span>File Name:</span>
+              <span id="meta-x86-file">app-x86_64-release.apk</span>
+            </div>
+            <div class="meta-row">
+              <span>Package Size:</span>
+              <span id="meta-x86-size">44.1 MB</span>
+            </div>
+            <div class="meta-row">
+              <span>Compatibility:</span>
+              <span>Android 5.0+</span>
+            </div>
+          </div>
+
+          <div class="checksum-box">
+            <span class="checksum-hash" title="3c89972239fcbfb46508921e096c95821acb53f4bd3ab88d9b10a48b1e1243c4">SHA-256: 3c899722...</span>
+            <button class="copy-btn" onclick="copyChecksum('3c89972239fcbfb46508921e096c95821acb53f4bd3ab88d9b10a48b1e1243c4', this)" title="Copy Checksum">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <button class="btn btn-secondary" onclick="triggerDownload('x86_64')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download x86_64 APK</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Linux Pane (Hidden by Default until Tab Switched) -->
+      <div id="download-pane-linux" class="linux-packages-grid" style="display: none;">
+        
+        <!-- 1. Universal AppImage -->
+        <div class="linux-pkg-card featured">
+          <div>
+            <div class="pkg-header">
+              <h3 class="pkg-title">Universal AppImage</h3>
+              <span class="pkg-badge">Recommended</span>
+            </div>
+            <p class="pkg-desc">Single standalone executable for any Linux distribution. Plug-and-play with zero dependencies.</p>
+          </div>
+
+          <div>
+            <div class="pkg-meta-row">
+              <span>File:</span>
+              <strong>DEEN-2.1.0-x86_64.AppImage</strong>
+            </div>
+            <div class="pkg-meta-row">
+              <span>Size:</span>
+              <strong>11.4 MB</strong>
+            </div>
+            <div class="pkg-meta-row">
+              <span>Compatibility:</span>
+              <span>All Distros (glibc 2.28+)</span>
+            </div>
+          </div>
+
+          <div class="terminal-snippet-box" style="margin-top: 0.5rem; padding: 0.5rem 0.75rem;">
+            <div class="terminal-snippet-text" style="font-size: 0.76rem;">chmod +x DEEN-2.1.0-x86_64.AppImage &amp;&amp; ./DEEN-2.1.0-x86_64.AppImage</div>
+            <button class="btn-copy-code" onclick="copyCommand('chmod +x DEEN-2.1.0-x86_64.AppImage && ./DEEN-2.1.0-x86_64.AppImage', this)">Copy</button>
+          </div>
+
+          <a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/DEEN-2.1.0-x86_64.AppImage" class="btn btn-primary" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download AppImage</span>
+          </a>
+        </div>
+
+        <!-- 2. Debian / Ubuntu Package -->
+        <div class="linux-pkg-card">
+          <div>
+            <div class="pkg-header">
+              <h3 class="pkg-title">Debian / Ubuntu (.deb)</h3>
+              <span class="pkg-badge">APT / DPKG</span>
+            </div>
+            <p class="pkg-desc">Native package with system menu entry and desktop launcher integration.</p>
+          </div>
+
+          <div>
+            <div class="pkg-meta-row">
+              <span>File:</span>
+              <strong>deen_2.1.0_amd64.deb</strong>
+            </div>
+            <div class="pkg-meta-row">
+              <span>Size:</span>
+              <strong>9.7 MB</strong>
+            </div>
+            <div class="pkg-meta-row">
+              <span>Compatibility:</span>
+              <span>Ubuntu, Debian, Mint, Pop!_OS</span>
+            </div>
+          </div>
+
+          <div class="terminal-snippet-box" style="margin-top: 0.5rem; padding: 0.5rem 0.75rem;">
+            <div class="terminal-snippet-text" style="font-size: 0.76rem;">sudo dpkg -i deen_2.1.0_amd64.deb || sudo apt-get install -f</div>
+            <button class="btn-copy-code" onclick="copyCommand('sudo dpkg -i deen_2.1.0_amd64.deb || sudo apt-get install -f', this)">Copy</button>
+          </div>
+
+          <a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen_2.1.0_amd64.deb" class="btn btn-secondary" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download .DEB Package</span>
+          </a>
+        </div>
+
+        <!-- 3. Fedora / RHEL Package -->
+        <div class="linux-pkg-card">
+          <div>
+            <div class="pkg-header">
+              <h3 class="pkg-title">Fedora / RHEL (.rpm)</h3>
+              <span class="pkg-badge">DNF / RPM</span>
+            </div>
+            <p class="pkg-desc">Optimized binary package for Red Hat, Fedora Workstation, and CentOS Stream.</p>
+          </div>
+
+          <div>
+            <div class="pkg-meta-row">
+              <span>File:</span>
+              <strong>deen-2.1.0-1.x86_64.rpm</strong>
+            </div>
+            <div class="pkg-meta-row">
+              <span>Size:</span>
+              <strong>10.4 MB</strong>
+            </div>
+            <div class="pkg-meta-row">
+              <span>Compatibility:</span>
+              <span>Fedora 38+, RHEL, AlmaLinux</span>
+            </div>
+          </div>
+
+          <div class="terminal-snippet-box" style="margin-top: 0.5rem; padding: 0.5rem 0.75rem;">
+            <div class="terminal-snippet-text" style="font-size: 0.76rem;">sudo dnf install ./deen-2.1.0-1.x86_64.rpm</div>
+            <button class="btn-copy-code" onclick="copyCommand('sudo dnf install ./deen-2.1.0-1.x86_64.rpm', this)">Copy</button>
+          </div>
+
+          <a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen-2.1.0-1.x86_64.rpm" class="btn btn-secondary" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download .RPM Package</span>
+          </a>
+        </div>
+
+        <!-- 4. Arch Linux Package -->
+        <div class="linux-pkg-card">
+          <div>
+            <div class="pkg-header">
+              <h3 class="pkg-title">Arch Linux (.pkg.tar.zst)</h3>
+              <span class="pkg-badge">Pacman / AUR</span>
+            </div>
+            <p class="pkg-desc">Native Pacman package built for Arch, Manjaro, EndeavourOS, and Steam Deck (SteamOS).</p>
+          </div>
+
+          <div>
+            <div class="pkg-meta-row">
+              <span>File:</span>
+              <strong>deen-2.1.0-1-x86_64.pkg.tar.zst</strong>
+            </div>
+            <div class="pkg-meta-row">
+              <span>Size:</span>
+              <strong>11.5 MB</strong>
+            </div>
+            <div class="pkg-meta-row">
+              <span>Compatibility:</span>
+              <span>Arch, Manjaro, SteamOS</span>
+            </div>
+          </div>
+
+          <div class="terminal-snippet-box" style="margin-top: 0.5rem; padding: 0.5rem 0.75rem;">
+            <div class="terminal-snippet-text" style="font-size: 0.76rem;">sudo pacman -U deen-2.1.0-1-x86_64.pkg.tar.zst</div>
+            <button class="btn-copy-code" onclick="copyCommand('sudo pacman -U deen-2.1.0-1-x86_64.pkg.tar.zst', this)">Copy</button>
+          </div>
+
+          <a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen-2.1.0-1-x86_64.pkg.tar.zst" class="btn btn-secondary" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download Arch Package</span>
+          </a>
+        </div>
+
+        <!-- 5. Portable Tarball -->
+        <div class="linux-pkg-card">
+          <div>
+            <div class="pkg-header">
+              <h3 class="pkg-title">Portable Tarball (.tar.gz)</h3>
+              <span class="pkg-badge">Zero Install</span>
+            </div>
+            <p class="pkg-desc">Self-contained portable binary archive. Extract anywhere and launch immediately.</p>
+          </div>
+
+          <div>
+            <div class="pkg-meta-row">
+              <span>File:</span>
+              <strong>deen-2.1.0-linux-x64.tar.gz</strong>
+            </div>
+            <div class="pkg-meta-row">
+              <span>Size:</span>
+              <strong>12.4 MB</strong>
+            </div>
+            <div class="pkg-meta-row">
+              <span>Compatibility:</span>
+              <span>Any Linux x86_64</span>
+            </div>
+          </div>
+
+          <div class="terminal-snippet-box" style="margin-top: 0.5rem; padding: 0.5rem 0.75rem;">
+            <div class="terminal-snippet-text" style="font-size: 0.76rem;">tar -xzf deen-2.1.0-linux-x64.tar.gz &amp;&amp; cd deen-2.1.0-linux-x64 &amp;&amp; ./deen</div>
+            <button class="btn-copy-code" onclick="copyCommand('tar -xzf deen-2.1.0-linux-x64.tar.gz && cd deen-2.1.0-linux-x64 && ./deen', this)">Copy</button>
+          </div>
+
+          <a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen-2.1.0-linux-x64.tar.gz" class="btn btn-secondary" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download Tarball</span>
+          </a>
+        </div>
+
+      </div>
+
+      <div style="text-align: center; margin-top: 2.5rem;" class="reveal">
+        <a href="https://github.com/Deep007h/DEEN/releases/latest" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); font-size: 0.95rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+          <span>Looking for previous releases or source code?</span>
+          <span style="color: var(--accent-lime); text-decoration: underline;">View all GitHub Releases →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3-STEP INSTALLATION GUIDE
+       ========================================================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Easy Sideloading</span>
+        <h2 class="section-title">How to Install in 3 Easy Steps</h2>
+        <p class="section-desc">Because DEEN is completely independent and open-source, it is distributed directly via GitHub APK releases.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Download APK</h3>
+          <p class="step-desc">Tap the download button above corresponding to your device architecture (ARM64 recommended for almost all users).</p>
+        </div>
+
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Allow Unknown Sources</h3>
+          <p class="step-desc">If prompted by Android, navigate to <strong>Settings → Security → Install unknown apps</strong> and allow your browser to install APKs.</p>
+        </div>
+
+        <div class="step-card reveal reveal-delay-3">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Launch & Stream</h3>
+          <p class="step-desc">Open DEEN from your home screen or app drawer. Browse thousands of anime titles and enjoy cinema-grade streaming instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FAQ SECTION
+       ========================================================= -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Got Questions?</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-desc">Everything you need to know about DEEN, features, streaming quality, and device support.</p>
+      </div>
+
+      <div class="faq-container reveal reveal-delay-1">
+        
+        <div class="faq-item active">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Is DEEN really 100% free with no paywall?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            Yes! DEEN is completely free to download and use. There are zero subscriptions, no premium tiers, no hidden micro-transactions, and no paywalled episodes. Every user enjoys the full flagship experience.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Can I watch both Dubbed and Subtitled anime?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            Yes! DEEN includes a dedicated audio switcher pill inside the cinema player. When available for a title, you can instantly toggle between English DUB and Japanese original audio with multi-language subtitles.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How do the cinema gesture controls work?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            During landscape playback, swipe up/down on the left edge to adjust brightness, and on the right edge to adjust audio volume. Double-tap either side to jump 10 seconds back or forward, and hold down your finger anywhere on screen for an instant 2x speed boost.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What are the new overlay features in the Cinema Player?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            The updated Cinema Player features a minimalist top telemetry bar with live <strong>[• HLS]</strong> and <strong>[1080P]</strong> stream indicators, high-tactile 3-button center controls (<strong>⟲ 10s</strong> rewind, center <strong>▶/||</strong>, <strong>⟳ 10s</strong> forward), a vibrant electric lime scrubber rail tracking exact runtime (<strong>00:34 / 23:40</strong>), quick action pills (<strong>[ |&lt;&lt; ]</strong>, <strong>[ &gt;&gt;| ]</strong>, <strong>[ CC ]</strong>, <strong>⚙</strong>, <strong>[ ]</strong>), and a floating <strong>'Next Episode ⏩'</strong> smart pill for seamless binge watching.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How does DEEN run on Linux Desktop? Does it support Steam Deck?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            DEEN Linux Desktop Edition is built with native <strong>libmpv</strong> hardware decoding (VA-API, NVDEC, VDPAU) delivering near-0% CPU load and zero dropped frames even on high-refresh 144Hz+ monitors. It runs natively across Ubuntu/Debian (.deb), Fedora/RHEL (.rpm), Arch Linux (.pkg.tar.zst), and universal AppImage. It runs out of the box on Steam Deck (SteamOS) in both Desktop Mode and Game Mode.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What keyboard shortcuts are available on Linux Desktop?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            DEEN Desktop provides full keyboard control: <kbd>Space</kbd> for Play/Pause, <kbd>J</kbd> / <kbd>L</kbd> for 10-second seek, <kbd>F</kbd> for Fullscreen, <kbd>M</kbd> for Mute, <kbd>↑</kbd> / <kbd>↓</kbd> for Volume in 5% steps, <kbd>N</kbd> for Next Episode, and <kbd>S</kbd> for Skip Intro (+85s).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Which Android APK architecture should I choose?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            For almost all modern Android phones produced in the last 7+ years, choose <strong>ARM64 (arm64-v8a)</strong>. If you are using an older 32-bit device, choose <strong>ARMv7</strong>. If you run Android apps via an emulator on your PC (such as BlueStacks or LDPlayer), choose <strong>x86_64</strong>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How does timestamp resume playback work?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            DEEN automatically saves your exact progress right down to the second. Whenever you return to a series or tap "PLAY EP", a resume pill prompts you with your exact timestamp (e.g. "Resumed from 02:21") so you never lose your spot.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What are the minimum system requirements?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            DEEN requires Android 5.0 (Lollipop, API 21) or higher and network connectivity. High-speed Wi-Fi or LTE is recommended for 1080p high-definition streaming.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CALL TO ACTION BANNER
+       ========================================================= -->
+  <section class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-banner-glow"></div>
+      <div class="cta-banner-content">
+        <div class="badge badge-lime">Elevate Your Anime Routine</div>
+        <h2 class="cta-banner-title">Ready for Cinema-Grade Anime Streaming?</h2>
+        <p class="cta-banner-desc">Download DEEN today. Join thousands of anime lovers streaming their favorite series in pristine 1080p with luxury gesture controls.</p>
+        
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem;">
+          <button class="btn btn-primary" onclick="triggerDownload('arm64')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download Latest APK</span>
+          </button>
+          <a href="https://github.com/Deep007h/DEEN" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>Star on GitHub ⭐</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container">
+      
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-brand">
+            <div class="brand-icon"><img src="assets/deen-logo.png" alt="DEEN Logo"></div>
+            <div class="brand-text-wrapper">
+              <div class="brand-title-row">
+                <span class="brand-name">DEEN</span>
+                <span class="badge-pro">PRO</span>
+              </div>
+              <span class="brand-tagline">STREAM ANIME YOUR WAY</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            A modern, high-performance cross-platform anime streaming application for Android and Linux Desktop with obsidian OLED aesthetics, native libmpv hardware decoding, and cinema-grade playback.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4>Application</h4>
+            <ul class="footer-links">
+              <li><a href="#features" class="footer-link">Features</a></li>
+              <li><a href="#showcase" class="footer-link">App Showcase</a></li>
+              <li><a href="#cinema-player" class="footer-link">Cinema Player</a></li>
+              <li><a href="#linux-desktop" class="footer-link">Linux Desktop Edition</a></li>
+              <li><a href="#download" class="footer-link">Downloads</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Downloads</h4>
+            <ul class="footer-links">
+              <li><a href="#download" onclick="openDownloadModal('android'); return false;" class="footer-link">Android (v2.2 APK)</a></li>
+              <li><a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/DEEN-2.1.0-x86_64.AppImage" class="footer-link">Universal AppImage</a></li>
+              <li><a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen_2.1.0_amd64.deb" class="footer-link">Debian / Ubuntu (.deb)</a></li>
+              <li><a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen-2.1.0-1.x86_64.rpm" class="footer-link">Fedora / RHEL (.rpm)</a></li>
+              <li><a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen-2.1.0-1-x86_64.pkg.tar.zst" class="footer-link">Arch Linux (.pkg.tar.zst)</a></li>
+              <li><a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen-2.1.0-linux-x64.tar.gz" class="footer-link">Portable Tarball (.tar.gz)</a></li>
+              <li><a href="https://github.com/Deep007h/DEEN/releases/latest" target="_blank" rel="noopener noreferrer" class="footer-link">All GitHub Releases</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Community</h4>
+            <ul class="footer-links">
+              <li><a href="https://github.com/Deep007h/DEEN" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Repository</a></li>
+              <li><a href="https://github.com/Deep007h/DEEN/issues" target="_blank" rel="noopener noreferrer" class="footer-link">Report an Issue</a></li>
+              <li><a href="https://github.com/Deep007h/DEEN/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="footer-link">Documentation</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Disclaimer:</strong> DEEN is an application intended for personal media streaming and library tracking. DEEN does not host, upload, or own any video media directly on any servers. All content and metadata are retrieved via external third-party public directories and indexers. All trademarks, copyrights, and intellectual property belong to their respective creators and licensors.
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 DEEN App by <a href="https://github.com/Deep007h" target="_blank" rel="noopener noreferrer" style="color: var(--accent-lime); text-decoration: none;">Deep007h</a>. Open source & free forever.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#top" style="color: var(--text-dim); text-decoration: none;">Back to top ↑</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-lime);"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toast-message">Notification</span>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button id="back-to-top-btn" class="back-to-top" style="display: none;" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- Lightbox Modal for Full Resolution Screenshot Zoom -->
+  <div id="lightbox" class="lightbox-modal" style="display: none;" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close Preview">&times;</button>
+    <img id="lightbox-image" class="lightbox-img" src="" alt="DEEN App Screenshot Preview">
+  </div>
+
+  <!-- Dynamic Download In-Progress & Cross-Platform Architecture Modal -->
+  <div id="downloadModal" class="download-modal" style="display: none;" onclick="closeDownloadModal(event)">
+    <div class="download-modal-card">
+      <button class="modal-close-btn" onclick="closeDownloadModal(event)" aria-label="Close Modal">&times;</button>
+      
+      <!-- Platform Tabs -->
+      <div class="modal-platform-tabs">
+        <button id="modal-tab-btn-android" class="modal-platform-tab active" onclick="switchModalTab('android')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          <span>Android (v2.2)</span>
+        </button>
+        <button id="modal-tab-btn-linux" class="modal-platform-tab" onclick="switchModalTab('linux')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span>Linux Desktop (v2.1.0)</span>
+        </button>
+      </div>
+
+      <!-- Android Tab Pane -->
+      <div id="modal-pane-android" class="modal-tab-pane active" style="display: flex;">
+        <div class="modal-icon-pulse">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </div>
+        <h3 class="modal-title">Downloading DEEN Android <span id="modal-version-tag" class="text-lime">v2.2</span></h3>
+        <p class="modal-subtitle">Your direct APK download has started. Please verify the prompt in your browser notification bar.</p>
+
+        <div class="modal-file-info">
+          <div class="file-info-row">
+            <span>File Name:</span>
+            <strong id="modal-filename">app-arm64-v8a-release.apk</strong>
+          </div>
+          <div class="file-info-row">
+            <span>Target Architecture:</span>
+            <strong id="modal-arch">Android ARM64 (v8a) — Recommended</strong>
+          </div>
+          <div class="file-info-row">
+            <span>Package Size:</span>
+            <strong id="modal-filesize">~39.3 MB</strong>
+          </div>
+        </div>
+
+        <div style="width: 100%;">
+          <a id="modal-retry-link" href="https://github.com/Deep007h/DEEN/releases/download/v2.2/app-arm64-v8a-release.apk" class="btn btn-secondary btn-sm" style="width: 100%;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            <span>If download did not start, click here</span>
+          </a>
+        </div>
+
+        <div class="modal-arch-switcher">
+          <span>Need a different Android architecture?</span>
+          <div class="arch-pills">
+            <button class="arch-pill active" data-arch="arm64" onclick="triggerDownload('arm64')">ARM64 (v8a)</button>
+            <button class="arch-pill" data-arch="armv7" onclick="triggerDownload('armv7')">ARMv7 (32-bit)</button>
+            <button class="arch-pill" data-arch="x86_64" onclick="triggerDownload('x86_64')">x86_64</button>
+          </div>
+        </div>
+
+        <div class="modal-quick-steps">
+          <div class="m-step"><span class="m-num">1</span> Tap APK</div>
+          <div class="m-step"><span class="m-num">2</span> Allow Sources</div>
+          <div class="m-step"><span class="m-num">3</span> Pure Cinema</div>
+        </div>
+      </div>
+
+      <!-- Linux Desktop Tab Pane -->
+      <div id="modal-pane-linux" class="modal-tab-pane" style="display: none;">
+        <div class="modal-icon-pulse" style="border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12); color: #38BDF8;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <h3 class="modal-title">DEEN Linux Desktop <span class="text-lime">v2.1.0</span></h3>
+        <p class="modal-subtitle">Choose your preferred Linux package format. All releases include native libmpv hardware decoding.</p>
+
+        <div class="linux-modal-options">
+          
+          <!-- 1. Universal AppImage -->
+          <div class="linux-modal-item">
+            <div class="linux-modal-item-top">
+              <div>
+                <span class="linux-modal-pkg-name">Universal AppImage</span>
+                <span class="pkg-badge" style="margin-left: 0.4rem;">Universal</span>
+              </div>
+              <a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/DEEN-2.1.0-x86_64.AppImage" class="btn btn-primary btn-sm" download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download (11.4 MB)</span>
+              </a>
+            </div>
+            <div class="linux-modal-pkg-file">DEEN-2.1.0-x86_64.AppImage</div>
+            <div class="terminal-snippet-box" style="margin-top: 0.35rem; padding: 0.5rem 0.75rem;">
+              <div class="terminal-snippet-text" style="font-size: 0.76rem;">chmod +x DEEN-2.1.0-x86_64.AppImage &amp;&amp; ./DEEN-2.1.0-x86_64.AppImage</div>
+              <button class="btn-copy-code" onclick="copyCommand('chmod +x DEEN-2.1.0-x86_64.AppImage && ./DEEN-2.1.0-x86_64.AppImage', this)">Copy</button>
+            </div>
+          </div>
+
+          <!-- 2. Debian / Ubuntu Package -->
+          <div class="linux-modal-item">
+            <div class="linux-modal-item-top">
+              <div>
+                <span class="linux-modal-pkg-name">Debian / Ubuntu (.deb)</span>
+                <span class="pkg-badge" style="margin-left: 0.4rem;">Ubuntu / Mint</span>
+              </div>
+              <a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen_2.1.0_amd64.deb" class="btn btn-secondary btn-sm" download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download (9.7 MB)</span>
+              </a>
+            </div>
+            <div class="linux-modal-pkg-file">deen_2.1.0_amd64.deb</div>
+            <div class="terminal-snippet-box" style="margin-top: 0.35rem; padding: 0.5rem 0.75rem;">
+              <div class="terminal-snippet-text" style="font-size: 0.76rem;">sudo dpkg -i deen_2.1.0_amd64.deb || sudo apt-get install -f</div>
+              <button class="btn-copy-code" onclick="copyCommand('sudo dpkg -i deen_2.1.0_amd64.deb || sudo apt-get install -f', this)">Copy</button>
+            </div>
+          </div>
+
+          <!-- 3. Fedora / RHEL Package -->
+          <div class="linux-modal-item">
+            <div class="linux-modal-item-top">
+              <div>
+                <span class="linux-modal-pkg-name">Fedora / RHEL (.rpm)</span>
+                <span class="pkg-badge" style="margin-left: 0.4rem;">Fedora / RHEL</span>
+              </div>
+              <a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen-2.1.0-1.x86_64.rpm" class="btn btn-secondary btn-sm" download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download (10.4 MB)</span>
+              </a>
+            </div>
+            <div class="linux-modal-pkg-file">deen-2.1.0-1.x86_64.rpm</div>
+            <div class="terminal-snippet-box" style="margin-top: 0.35rem; padding: 0.5rem 0.75rem;">
+              <div class="terminal-snippet-text" style="font-size: 0.76rem;">sudo dnf install ./deen-2.1.0-1.x86_64.rpm</div>
+              <button class="btn-copy-code" onclick="copyCommand('sudo dnf install ./deen-2.1.0-1.x86_64.rpm', this)">Copy</button>
+            </div>
+          </div>
+
+          <!-- 4. Arch Linux Package -->
+          <div class="linux-modal-item">
+            <div class="linux-modal-item-top">
+              <div>
+                <span class="linux-modal-pkg-name">Arch Linux (.pkg.tar.zst)</span>
+                <span class="pkg-badge" style="margin-left: 0.4rem;">Arch / SteamOS</span>
+              </div>
+              <a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen-2.1.0-1-x86_64.pkg.tar.zst" class="btn btn-secondary btn-sm" download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download (11.5 MB)</span>
+              </a>
+            </div>
+            <div class="linux-modal-pkg-file">deen-2.1.0-1-x86_64.pkg.tar.zst</div>
+            <div class="terminal-snippet-box" style="margin-top: 0.35rem; padding: 0.5rem 0.75rem;">
+              <div class="terminal-snippet-text" style="font-size: 0.76rem;">sudo pacman -U deen-2.1.0-1-x86_64.pkg.tar.zst</div>
+              <button class="btn-copy-code" onclick="copyCommand('sudo pacman -U deen-2.1.0-1-x86_64.pkg.tar.zst', this)">Copy</button>
+            </div>
+          </div>
+
+          <!-- 5. Portable Tarball -->
+          <div class="linux-modal-item">
+            <div class="linux-modal-item-top">
+              <div>
+                <span class="linux-modal-pkg-name">Portable Tarball (.tar.gz)</span>
+                <span class="pkg-badge" style="margin-left: 0.4rem;">Zero Install</span>
+              </div>
+              <a href="https://github.com/Deep007h/DEEN/releases/download/v2.2/deen-2.1.0-linux-x64.tar.gz" class="btn btn-secondary btn-sm" download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download (12.4 MB)</span>
+              </a>
+            </div>
+            <div class="linux-modal-pkg-file">deen-2.1.0-linux-x64.tar.gz</div>
+            <div class="terminal-snippet-box" style="margin-top: 0.35rem; padding: 0.5rem 0.75rem;">
+              <div class="terminal-snippet-text" style="font-size: 0.76rem;">tar -xzf deen-2.1.0-linux-x64.tar.gz &amp;&amp; cd deen-2.1.0-linux-x64 &amp;&amp; ./deen</div>
+              <button class="btn-copy-code" onclick="copyCommand('tar -xzf deen-2.1.0-linux-x64.tar.gz && cd deen-2.1.0-linux-x64 && ./deen', this)">Copy</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 0.25rem;">
+          <a href="https://github.com/Deep007h/DEEN/releases/latest" target="_blank" rel="noopener noreferrer" style="color: var(--accent-lime); font-size: 0.85rem; text-decoration: none;">
+            View Source Code &amp; Linux Release Notes on GitHub →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (Cache-Busted v7.0) -->
+  <script src="js/main.js?v=7.0"></script>
+</body>
+</html>
